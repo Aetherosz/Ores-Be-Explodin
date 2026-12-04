@@ -16,13 +16,13 @@ Open Mods -> Mod Configuration -> Ores Be Explodin', from the main menu or the p
 |---|---|
 | Enabled | Turns auto-looting on or off without removing the mod. |
 | Mode | See below. Default: Auto Loot All - Except Uranium. |
-| Range (meters) | Deposits within this distance of a player are mined. 1 - 100, default 10. A foundation is 8 m wide. |
+| Range (meters) | Deposits within this distance of a player are mined. 1 - 500, default 50. Deposits beyond about 500 m are usually not loaded by the game, so more would do nothing. A foundation is 8 m wide. |
 | Deposits to mine by hand first | Auto-looting starts once this many deposits have been mined out by hand in the save. 0 = right away. The count is kept per save. |
 
 The line at the top of the settings shows whether the mod is active, off, or still waiting for you to mine a few deposits by hand.
 
 ### Modes
-- **Auto Loot All - Warning: Uranium!** Mines every deposit in range into your inventory, Uranium included. Pack enough Iodine-Infused Filters.
+- **Auto Loot All - Warning: Uranium!** Mines every deposit in range into your inventory, Uranium included, but Uranium only within 10 m so a big range can't irradiate you from deposits you never saw. Pack enough Iodine-Infused Filters.
 - **Auto Destroy All.** Removes every deposit in range. You get nothing.
 - **Auto Loot All - Except Uranium.** Mines everything and leaves Uranium deposits alone.
 - **Auto Loot All - Destroy Uranium.** Mines everything, and removes Uranium deposits without giving you the Uranium.

@@ -48,7 +48,7 @@ UOresBeExplodingConfig::UOresBeExplodingConfig()
 	UConfigPropertyInteger* Mode = CreateDefaultSubobject<UConfigPropertyInteger>(TEXT("Mode"));
 	Mode->DisplayName = LOCTEXT("ModeName", "Mode");
 	Mode->Tooltip = LOCTEXT("ModeTooltip",
-		"Loot All: mines every deposit in range into your inventory. Warning: that includes Uranium!\n"
+		"Loot All: mines every deposit in range into your inventory. Warning: that includes Uranium, within 10 m!\n"
 		"Destroy All: removes every deposit in range. You get nothing.\n"
 		"Loot All Except Uranium: mines everything, leaves Uranium deposits alone.\n"
 		"Loot All Destroy Uranium: mines everything, removes Uranium deposits without giving you the Uranium.\n"

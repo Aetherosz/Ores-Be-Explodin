@@ -45,8 +45,10 @@ public:
 
 	static constexpr int32 DefaultMode = static_cast<int32>(EOresBeExplodingMode::LootAllExceptUranium);
 	static constexpr int32 MinRange = 1;
-	static constexpr int32 MaxRange = 100;
-	static constexpr int32 DefaultRange = 10;
+	static constexpr int32 MaxRange = 500;
+	static constexpr int32 DefaultRange = 50;
+	/** In Loot All mode, Uranium is only looted this close, so a big range can't kill you with Uranium you never saw. */
+	static constexpr int32 UraniumLootRange = 10;
 	static constexpr int32 MaxManualFirst = 100;
 
 	static FConfigId GetId();

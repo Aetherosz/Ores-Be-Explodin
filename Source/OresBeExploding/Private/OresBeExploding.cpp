@@ -145,6 +145,7 @@ void FOresBeExploding::Scan(UWorld* World)
 	const float RangeCm = 100.f * FMath::Clamp(GetConfigInt(UOresBeExplodingConfig::RangeKey, UOresBeExplodingConfig::DefaultRange),
 		UOresBeExplodingConfig::MinRange, UOresBeExplodingConfig::MaxRange);
 	const double RangeSquared = FMath::Square(static_cast<double>(RangeCm));
+	const double UraniumRangeSquared = FMath::Square(100.0 * FMath::Min<double>(RangeCm / 100.0, UOresBeExplodingConfig::UraniumLootRange));
 
 	// Players who are in the game right now. The bodies of offline players stay in the world
 	// and are skipped; a player driving a vehicle has no controller on the body but counts.
@@ -177,9 +178,10 @@ void FOresBeExploding::Scan(UWorld* World)
 			continue;
 		}
 		const FVector Location = Deposit->GetActorLocation();
+		const double DepositRangeSquared = Action == EDepositAction::Loot && IsRadioactive(Deposit) ? UraniumRangeSquared : RangeSquared;
 		for (AFGCharacterPlayer* Player : Players)
 		{
-			if (FVector::DistSquared(Location, Player->GetActorLocation()) > RangeSquared)
+			if (FVector::DistSquared(Location, Player->GetActorLocation()) > DepositRangeSquared)
 			{
 				continue;
 			}
@@ -200,15 +202,20 @@ void FOresBeExploding::Scan(UWorld* World)
 	}
 }
 
+bool FOresBeExploding::IsRadioactive(const AFGResourceDeposit* Deposit)
+{
+	// Uranium is detected by radioactivity, not by name.
+	const TSubclassOf<UFGResourceDescriptor> Resource = Deposit->GetResourceClass();
+	return Resource && UFGItemDescriptor::GetRadioactiveDecay(Resource) > 0.f;
+}
+
 FOresBeExploding::EDepositAction FOresBeExploding::GetAction(EOresBeExplodingMode Mode, const AFGResourceDeposit* Deposit)
 {
-	const TSubclassOf<UFGResourceDescriptor> Resource = Deposit->GetResourceClass();
-	if (!Resource)
+	if (!Deposit->GetResourceClass())
 	{
 		return EDepositAction::Skip; // not set up yet
 	}
-	// Uranium is detected by radioactivity, not by name.
-	const bool bRadioactive = UFGItemDescriptor::GetRadioactiveDecay(Resource) > 0.f;
+	const bool bRadioactive = IsRadioactive(Deposit);
 	switch (Mode)
 	{
 	case EOresBeExplodingMode::LootAll:

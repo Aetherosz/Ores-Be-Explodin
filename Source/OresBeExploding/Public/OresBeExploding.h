@@ -34,6 +34,7 @@ private:
 
 	/** Timer on the server: handles the deposits in range of each player. */
 	static void Scan(UWorld* World);
+	static bool IsRadioactive(const AFGResourceDeposit* Deposit);
 	static EDepositAction GetAction(EOresBeExplodingMode Mode, const AFGResourceDeposit* Deposit);
 
 	/**
